@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Search, Home } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Hero = () => {
+  const navigate = useNavigate()
   return (
     <section 
       className="w-full py-20 px-4 relative bg-cover bg-center"
@@ -20,6 +23,7 @@ const Hero = () => {
           <Button 
             size="lg" 
             className="bg-hero-gradient hover:opacity-90 text-primary-foreground text-lg px-8 py-6"
+            onClick={()=> navigate("/dashboard")}
           >
             <Search className="mr-2 h-5 w-5" />
             Find a Carwash
@@ -28,6 +32,7 @@ const Hero = () => {
             size="lg" 
             variant="outline"
             className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground text-lg px-8 py-6"
+            onClick={()=> navigate("/dashboard")}
           >
             <Home className="mr-2 h-5 w-5" />
             Book Home Service
@@ -36,9 +41,9 @@ const Hero = () => {
 
         <p className="mt-8 text-muted-foreground">
           Are you a carwash business?{" "}
-          <a href="#join" className="text-primary font-semibold hover:underline">
+          <Link to="/signup" className="text-primary font-semibold hover:underline">
             Join our platform
-          </a>
+          </Link>
         </p>
       </div>
     </section>
